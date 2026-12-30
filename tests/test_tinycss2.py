@@ -672,6 +672,14 @@ def test_serialize_declarations():
     assert serialize(rules) == source
 
 
+def test_serialize_parse_errors():
+    # Invalid declarations are dropped, serializing must not raise.
+    nodes = parse_declaration_list('color red; width: 1px', skip_comments=True)
+    assert serialize(nodes) == ' width: 1px;'
+    assert parse_one_declaration('').serialize() == ''
+    assert parse_one_component_value('a b').serialize() == ''
+
+
 def test_serialize_rules_with_functions():
     source = '''
         foo#bar.baz {
